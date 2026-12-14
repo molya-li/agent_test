@@ -1,0 +1,19 @@
+
+{
+  "baseline_version": {
+    "model_version": "deepseek-v4.1-flash-1017",
+    "prompt_version": "prompt-v1",
+    "agent_version": "agent-v1",
+    "dataset_version": "1.0.0"
+  },
+  "evaluation_result": {
+    "total": 5,
+    "passed": 5,
+    "failed": 0,
+    "pass_rate": 100.0,
+    "tool_selection_accuracy": 100.0,
+    "parameter_accuracy": 100.0,
+    "task_completion_rate": 100.0,
+    "results": []
+  }
+}

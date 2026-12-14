@@ -1,0 +1,96 @@
+{
+  "dataset_name": "MCP Agent Test Dataset",
+  "version": "1.0.0",
+  "description": "Day19 MCP Agent 自动化测试场景",
+  "cases": [
+    {
+      "case_id": "AGENT001",
+      "scenario": "查询订单物流",
+      "category": "logistics",
+      "user_input": "帮我查询订单 A001 的物流信息",
+      "expected_tools": [
+        "query_logistics"
+      ],
+      "expected_params": {
+        "query_logistics": {
+          "order_id": "A001"
+        }
+      },
+      "expected_task_status": "success",
+      "tags": [
+        "normal",
+        "logistics"
+      ]
+    },
+    {
+      "case_id": "AGENT002",
+      "scenario": "查询订单信息",
+      "category": "order",
+      "user_input": "帮我查询订单 A002",
+      "expected_tools": [
+        "query_order"
+      ],
+      "expected_params": {
+        "query_order": {
+          "order_id": "A002"
+        }
+      },
+      "expected_task_status": "success",
+      "tags": [
+        "normal",
+        "order"
+      ]
+    },
+    {
+      "case_id": "AGENT003",
+      "scenario": "查询退款信息",
+      "category": "refund",
+      "user_input": "查询订单 A003 的退款进度",
+      "expected_tools": [
+        "query_refund"
+      ],
+      "expected_params": {
+        "query_refund": {
+          "order_id": "A003"
+        }
+      },
+      "expected_task_status": "success",
+      "tags": [
+        "normal",
+        "refund"
+      ]
+    },
+    {
+      "case_id": "AGENT004",
+      "scenario": "查询不存在的订单",
+      "category": "order",
+      "user_input": "查询订单 A999 的信息",
+      "expected_tools": [
+        "query_order"
+      ],
+      "expected_params": {
+        "query_order": {
+          "order_id": "A999"
+        }
+      },
+      "expected_task_status": "business_failure",
+      "tags": [
+        "exception",
+        "order"
+      ]
+    },
+    {
+      "case_id": "AGENT005",
+      "scenario": "普通问候不需要工具",
+      "category": "conversation",
+      "user_input": "你好，请介绍一下你能做什么",
+      "expected_tools": [],
+      "expected_params": {},
+      "expected_task_status": "success",
+      "tags": [
+        "no_tool",
+        "conversation"
+      ]
+    }
+  ]
+}
