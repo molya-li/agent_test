@@ -198,7 +198,8 @@ class MCPAgent:
             )
 
             available_tool_names = {
-                tool.name for tool in mcp_tools
+                    tool.get("name") if isinstance(tool, dict) else tool.name
+                    for tool in mcp_tools
             }
 
             # 4. 初始化对话

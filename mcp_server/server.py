@@ -97,6 +97,36 @@ def query_refund(order_id: str) -> dict:
     )
 
 
+def _enable_strict_tool_argument_validation() -> None:
+    """
+    开启 MCP Server 严格参数校验。
+
+    1. 所有工具的 JSON Schema 禁止额外字段。
+    2. 底层 MCP Server 开启 validate_input。
+    3. 在工具执行之前校验客户端传入的原始 arguments。
+    """
+
+    # 第一步：修改所有已注册工具的 JSON Schema
+    for registered_tool in mcp._tool_manager.list_tools():
+        registered_tool.parameters["additionalProperties"] = False
+
+    # 第二步：重新注册底层 MCP CallTool 处理器
+    # 覆盖 FastMCP 默认的 validate_input=False 配置。
+    @mcp._mcp_server.call_tool(validate_input=True)
+    async def strict_call_tool(
+        name: str,
+        arguments: dict[str, Any],
+    ) -> Any:
+        """
+        通过严格参数校验后，再交给 FastMCP 执行业务工具。
+        """
+        return await mcp.call_tool(name, arguments)
+
+
+# 必须在三个工具全部注册之后执行
+_enable_strict_tool_argument_validation()
+
+
 def main():
     """
     通过标准输入输出启动 MCP Server。

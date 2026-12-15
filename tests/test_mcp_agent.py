@@ -8,8 +8,7 @@ from agent.mcp_agent import (
     MCPAgent,
     MCPAgentMaxStepsExceeded,
 )
-from agent.mcp_tool_adapter import MCPToolAdapter
-
+from agent.mcp_tool_adapter import MCPToolAdapter, MCPToolSecurityError
 
 # =====================================================
 # 1. 构造测试工具 Schema
@@ -194,7 +193,7 @@ def test_mcp_schema_rejects_invalid_schema():
         }
     ]
 
-    with pytest.raises(ValueError):
+    with pytest.raises(MCPToolSecurityError):
         MCPToolAdapter.to_openai_tools(invalid_tools)
 
 
