@@ -123,7 +123,6 @@ class FakeMCPClient:
         })
         return self.result
 
-@pytest.mark.regression
 @pytest.fixture
 def settings():
     return SimpleNamespace(agent_max_steps=3)

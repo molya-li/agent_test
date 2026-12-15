@@ -8,6 +8,14 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DATASET_PATH = (
     PROJECT_ROOT / "data" / "agent_test_cases.json"
 )
+class TestDatasetError(Exception):
+    __test__ = False
+
+    # 保留原有实现
+
+
+class TestCaseLoader:
+    __test__ = False
 
 
 class TestDatasetError(Exception):

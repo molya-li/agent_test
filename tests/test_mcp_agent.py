@@ -160,8 +160,6 @@ class FakeMCPClient:
 # =====================================================
 # 4. Agent 测试配置
 # =====================================================
-@pytest.mark.smoke
-@pytest.mark.regression
 @pytest.fixture
 def fake_settings():
     return SimpleNamespace(
